@@ -1,7 +1,5 @@
-"use client";
-
 import { useQuery } from "@tanstack/react-query";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useNavigate } from "react-router-dom";
 import type { WeatherApiResponse, WeatherApiError } from "@/lib/types";
 import { WeatherCard } from "@/components/WeatherCard";
 import { PlanetCard } from "@/components/PlanetCard";
@@ -13,9 +11,9 @@ async function fetchWeather(city: string): Promise<WeatherApiResponse> {
   return data as WeatherApiResponse;
 }
 
-export default function CityPage() {
-  const { city } = useParams<{ city: string }>();
-  const router = useRouter();
+export default function City() {
+  const { city = "" } = useParams<{ city: string }>();
+  const navigate = useNavigate();
   const decodedCity = decodeURIComponent(city);
 
   const { data, isPending, isError, error } = useQuery({
@@ -26,7 +24,7 @@ export default function CityPage() {
   return (
     <main className="flex flex-col items-center min-h-screen px-4 py-12 gap-8">
       <button
-        onClick={() => router.push("/")}
+        onClick={() => navigate("/")}
         className="self-start text-sw-gold hover:underline text-sm"
       >
         ← Back
@@ -39,7 +37,7 @@ export default function CityPage() {
       )}
 
       {isError && (
-        <p className="text-red-400">{error.message}</p>
+        <p className="text-red-400">{(error as Error).message}</p>
       )}
 
       {data && (

@@ -1,16 +1,14 @@
-"use client";
-
 import { useState, FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 export function SearchForm() {
   const [city, setCity] = useState("");
-  const router = useRouter();
+  const navigate = useNavigate();
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const trimmed = city.trim();
-    if (trimmed) router.push(`/${encodeURIComponent(trimmed)}`);
+    if (trimmed) navigate(`/${encodeURIComponent(trimmed)}`);
   }
 
   return (

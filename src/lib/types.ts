@@ -11,26 +11,29 @@ export interface WeatherData {
   isFoggy: boolean;
 }
 
-// --- SWAPI planet (https://swapi.dev/api/planets/) ---
-export interface SwapiPlanet {
+// --- Static planet reference ---
+export interface Planet {
   name: string;
-  climate: string;   // e.g. "arid", "temperate, arboreal"
-  terrain: string;   // e.g. "desert", "forests, mountains"
-  url: string;
+  climate: string;
+  terrain: string;
 }
 
-export interface SwapiPlanetPage {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: SwapiPlanet[];
+// --- Normalized weather vector (each component ∈ [0.0, 1.0]) ---
+export interface WeatherVector {
+  temp: number;          // ≤0°F → 0.0, ≥100°F → 1.0
+  humidity: number;      // 0% → 0.0, 100% → 1.0
+  precipitation: number; // none → 0.0, raining → 1.0
+  clouds: number;        // 0% → 0.0, 100% → 1.0
+  wind: number;          // 0 m/s → 0.0, ≥20 m/s → 1.0
 }
 
 // --- Matched result returned to the UI ---
 export interface PlanetMatch {
-  planet: SwapiPlanet;
+  planet: Planet;
   /** 0 = Hoth (frozen) → 100 = Mustafar (volcanic) */
   score: number;
+  /** The normalized input vector fed into the linear transformation */
+  weatherVector: WeatherVector;
   matchReasons: string[];
 }
 
